@@ -1,0 +1,6 @@
+HOSPITAL RULES:
+- Emergency: Chest pain, saans rukna, behosh hona, zyada bleeding = Turant Emergency Ward
+- Fever: 2 din se zyada bukhar = Blood Test, Dengue, Malaria check karo
+- Child: 12 saal se kam bache ko hamesha Pediatrician ko dikhao
+- Fracture: Haddi tootne par X-Ray compulsory hai, patient ko hilao mat
+- General: Har patient ka BP, Sugar, Oxygen pehle check karo
