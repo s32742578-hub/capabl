@@ -1,0 +1,46 @@
+# LLM - Decision lene wala dimag
+from prompts import TRIAGE_PROMPT
+from rag import load_knowledge, search_knowledge
+
+def get_decision(name, age, gender, complaints):
+    knowledge = load_knowledge()
+    context = search_knowledge(complaints, knowledge)
+    
+    text = complaints.lower()
+
+    if any(w in text for w in ["chest", "seene", "saans", "breath", "behos", "unconscious", "bleeding", "khoon", "heart", "dil"]):
+        return {
+            "level": "🔴 EMERGENCY",
+            "dept": "Emergency / ICU / Cardiologist",
+            "action": "TURANT Emergency me le jao. Oxygen, BP, Pulse check karo.",
+            "test": "ECG, BP, Oxygen, Blood Test",
+            "color": "red",
+            "context": context
+        }
+    elif any(w in text for w in ["bukhar", "fever", "sardi", "khansi", "cough", "ulti", "vomit", "dast", "pet"]):
+        return {
+            "level": "🟡 MEDIUM - OPD",
+            "dept": "General Physician",
+            "action": "OPD me dikhao. Paani zyada pilao, aaram karwao.",
+            "test": "Blood Test, Dengue, Malaria, Typhoid",
+            "color": "orange",
+            "context": context
+        }
+    elif any(w in text for w in ["haddi", "fracture", "chot", "dard", "pain", "ghutna", "kamar", "pair", "haath"]):
+        return {
+            "level": "🟡 MEDIUM - Orthopedic",
+            "dept": "Orthopedic Doctor",
+            "action": "X-Ray karwao. Chot wali jagah ko hilao mat, baraf lagao.",
+            "test": "X-Ray, MRI (agar zarurat ho)",
+            "color": "orange",
+            "context": context
+        }
+    else:
+        return {
+            "level": "🟢 LOW - Routine Checkup",
+            "dept": "General Physician",
+            "action": "Routine checkup karwao. Aaram karo, paani piyo.",
+            "test": "BP, Sugar, General Checkup",
+            "color": "green",
+            "context": context
+        }
